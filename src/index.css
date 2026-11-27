@@ -1,0 +1,241 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* =================================
+   1. DEFAULT THEME
+================================= */
+
+:root {
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Inter", sans-serif;
+
+  --color-primary: #1765B1;
+  --color-primary-dark: #10477F;
+  --color-secondary: #EAF2FA;
+  --color-background: #F7F9FC;
+  --color-surface: #FFFFFF;
+  --color-text: #172333;
+  --color-muted: #687586;
+  --color-border: #DCE4ED;
+  --color-accent: #E5A93D;
+
+  --radius-card: 12px;
+  --radius-button: 8px;
+}
+
+/* =================================
+   2. RSP THEME
+================================= */
+
+[data-theme="rsp"] {
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-primary: #1765B1;
+  --color-primary-dark: #10477F;
+  --color-secondary: #EAF2FA;
+  --color-background: #F7F9FC;
+  --color-surface: #FFFFFF;
+  --color-text: #172333;
+  --color-muted: #687586;
+  --color-border: #DCE4ED;
+  --color-accent: #E5A93D;
+
+  --radius-card: 12px;
+  --radius-button: 8px;
+}
+
+/* =================================
+   3. RPP THEME
+================================= */
+
+[data-theme="rpp"] {
+  --font-heading: "DM Serif Display", serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-primary: #8D242B;
+  --color-primary-dark: #651920;
+  --color-secondary: #F3E8E4;
+  --color-background: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-text: #29231F;
+  --color-muted: #786D65;
+  --color-border: #E5D9CF;
+  --color-accent: #B89450;
+
+  --radius-card: 6px;
+  --radius-button: 4px;
+}
+
+/* =================================
+   4. GLOBAL STYLES
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+[data-theme] {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-text);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =================================
+   5. PREVIEW PAGE
+================================= */
+
+.preview-page {
+  min-height: 100vh;
+  padding: 30px 6%;
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 70px;
+}
+
+.theme-switcher span {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.preview-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.preview-label {
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.preview-container h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  margin: 0 0 24px;
+}
+
+.preview-container > p {
+  max-width: 600px;
+  color: var(--color-muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.preview-actions {
+  display: flex;
+  gap: 12px;
+  margin: 32px 0 60px;
+  flex-wrap: wrap;
+}
+
+.demo-primary,
+.demo-secondary {
+  padding: 14px 24px;
+  border-radius: var(--radius-button);
+  font-weight: 600;
+}
+
+.demo-primary {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+}
+
+.demo-secondary {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.preview-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  margin-bottom: 30px;
+}
+
+.preview-card span,
+.preview-info span {
+  color: var(--color-muted);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.preview-card h2 {
+  font-family: var(--font-heading);
+  margin-top: 18px;
+}
+
+.preview-card p {
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.preview-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* =================================
+   6. RESPONSIVE STYLES
+================================= */
+
+@media (max-width: 600px) {
+  .theme-switcher {
+    justify-content: flex-start;
+    margin-bottom: 45px;
+  }
+
+  .preview-card {
+    padding: 22px;
+  }
+}

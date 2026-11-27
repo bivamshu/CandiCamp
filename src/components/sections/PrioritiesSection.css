@@ -1,0 +1,234 @@
+
+.priorities-section {
+    padding: 110px 8%;
+    background: var(--color-surface);
+  }
+  
+  .priorities-container {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  
+  /* Heading */
+  
+  .priorities-heading {
+    max-width: 700px;
+    margin-bottom: 60px;
+  }
+  
+  .priorities-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+  }
+  
+  .priorities-eyebrow span {
+    width: 30px;
+    height: 2px;
+    background: var(--color-primary);
+  }
+  
+  .priorities-heading h2 {
+    margin: 22px 0 16px;
+  
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.15;
+  }
+  
+  .priorities-heading h2 span {
+    color: var(--color-primary);
+  }
+  
+  .priorities-heading > p {
+    max-width: 550px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  
+  /* Grid */
+  
+  .priorities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  
+  .priority-card {
+    min-width: 0;
+    padding: 32px;
+  
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease;
+  }
+  
+  .priority-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+  }
+  
+  .priority-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+  }
+  
+  .priority-number {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 700;
+  }
+  
+  .priority-icon {
+    color: var(--color-muted);
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  .priority-card:hover .priority-icon {
+    color: var(--color-primary);
+    transform: translate(3px, -3px);
+  }
+  
+  .priority-card h3 {
+    margin: 0 0 14px;
+  
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 25px;
+  }
+  
+  .priority-description {
+    min-height: 76px;
+    margin: 0;
+  
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  
+  .priority-divider {
+    height: 1px;
+    margin: 25px 0;
+  
+    background: var(--color-border);
+  }
+  
+  .priority-actions-label {
+    color: var(--color-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+  
+  .priority-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  
+    margin: 20px 0 0;
+    padding: 0;
+  
+    list-style: none;
+  }
+  
+  .priority-actions li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  
+    color: var(--color-text);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  
+  .priority-actions li svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-primary);
+  }
+  
+  /* Footer */
+  
+  .priorities-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  
+    margin-top: 45px;
+    padding: 28px 30px;
+  
+    background: var(--color-secondary);
+    border-radius: var(--radius-card);
+  }
+  
+  .priorities-footer strong {
+    color: var(--color-text);
+    font-size: 15px;
+  }
+  
+  .priorities-footer p {
+    margin: 7px 0 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  .priorities-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 750px) {
+    .priorities-section {
+      padding: 80px 6%;
+    }
+  
+    .priorities-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .priority-description {
+      min-height: auto;
+    }
+  
+    .priorities-footer {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .priority-card {
+      padding: 24px;
+    }
+  
+    .priority-card h3 {
+      font-size: 22px;
+    }
+  }
+  
