@@ -10,11 +10,16 @@ import AboutSection from "./components/sections/AboutSection";
 import NewsSection from "./components/sections/NewsSection";
 import PrioritiesSection from "./components/sections/PrioritiesSection";
 import ContactSection from "./components/sections/ContactSection";
+import LoginPage from "./pages/LoginPage";
+import DashboardPage from "./pages/DashboardPage";
+import { useAuth } from "./auth/AuthProvider";
 
 import { siteConfig } from "./data/siteConfig";
 
+
 function App() {
   const { candidate, tagline } = siteConfig;
+  const { user, loading } = useAuth();
 
   useEffect(() => {
     document.title = siteConfig.siteTitle;
@@ -34,7 +39,27 @@ function App() {
       siteConfig.siteDescription
     );
   }, []);
+
+  if (window.location.pathname === "/login") {
+    return <LoginPage />;
+  }
+
+  if (window.location.pathname === "/dashboard") {
+    if (loading) {
+      return <div style={{ padding: "40px" }}>Loading dashboard...</div>;
+    }
   
+    if (!user) {
+      return <LoginPage />;
+    }
+  
+    return <DashboardPage />;
+  }
+  
+  if (window.location.pathname === "/login") {
+    return <LoginPage />;
+  }
+
   return (
     <main className="preview-page">
       <ThemeSwitcher />
